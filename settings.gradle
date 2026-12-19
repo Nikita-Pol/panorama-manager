@@ -1,0 +1,27 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		maven { url = 'https://maven.kikugie.dev/releases' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+plugins {
+	id 'dev.kikugie.stonecutter' version '0.9.8'
+}
+
+stonecutter {
+	shared {
+		// Add new Minecraft versions here (and a matching section in stonecutter.properties.toml)
+		versions "26.2", "26.3", "26.4.1"
+		vcsVersion = "26.2"
+	}
+	create(rootProject)
+}
+
+// Should match your modid
+rootProject.name = 'panorama-manager'

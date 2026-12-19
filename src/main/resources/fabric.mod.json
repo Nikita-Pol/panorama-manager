@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "panorama-manager",
+	"version": "${version}",
+	"name": "Panorama Manager",
+	"description": "Hide the main menu UI and manage panoramas",
+	"authors": [
+		"NikiBroPol"
+	],
+	"contact": {
+		"homepage": "https://www.youtube.com/@NikiBroPolMinecraft",
+		"sources": "https://github.com/Nikita-Pol/panorama-manager"
+	},
+	"license": "MIT-License",
+	"icon": "assets/panorama-manager/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"net.nikibropol.panoramamanager.PanoramaManager"
+		],
+		"client": [
+			"net.nikibropol.panoramamanager.client.PanoramaManagerClient"
+		]
+	},
+	"mixins": [
+		"panorama-manager.mixins.json",
+		{
+			"config": "panorama-manager.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "${minecraft}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
