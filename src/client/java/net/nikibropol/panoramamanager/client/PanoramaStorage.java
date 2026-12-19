@@ -18,6 +18,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -103,10 +104,11 @@ public final class PanoramaStorage {
 
     private static List<PanoramaSource> listPacks(){
         List<PanoramaSource> result = new ArrayList<>();
+        Collection<String> enabledIds = Minecraft.getInstance().getResourcePackRepository().getSelectedIds();
         for (Pack pack : Minecraft.getInstance().getResourcePackRepository().getAvailablePacks()) {
             try {
                 if(PackSource.readSide(pack, 0) != null){
-                    result.add(new PackSource(pack));
+                    result.add(new PackSource(pack, enabledIds.contains(pack.getId())));
                 }
             }
             catch (IOException e) {
@@ -147,6 +149,7 @@ public final class PanoramaStorage {
         TextureManager textureManager = Minecraft.getInstance().getTextureManager();
         //? if >=26.4 {
         /*textureManager.registerProvider(ID, new SourceCubeMapTexture(source));
+        textureManager.getTexture(ID);
          *///?} else {
         textureManager.registerAndLoad(ID, new SourceCubeMapTexture(ID, source));
         //?}
@@ -158,6 +161,7 @@ public final class PanoramaStorage {
         TextureManager textureManager = Minecraft.getInstance().getTextureManager();
         //? if >=26.4 {
         /*textureManager.registerProvider(ID, new CubemapTextureProvider());
+        textureManager.getTexture(ID);
          *///?} else {
         textureManager.registerAndLoad(ID, new CubeMapTexture(ID));
         //?}
@@ -193,6 +197,7 @@ public final class PanoramaStorage {
                     TextureManager textureManager = Minecraft.getInstance().getTextureManager();
                     //? if >=26.4 {
                     /*textureManager.registerProvider(ID, texture);
+                    textureManager.getTexture(ID);
                      *///?} else {
                     textureManager.registerAndLoad(ID, texture);
                     //?}

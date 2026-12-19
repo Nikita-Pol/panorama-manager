@@ -25,6 +25,7 @@
   "panorama-manager.list.choose": "Choose",
   "panorama-manager.info.captured": "Captured: %s",
   "panorama-manager.info.builtin": "Built into Panorama Manager",
+  "panorama-manager.info.disabled": "(Disabled) %s",
   "panorama-manager.gallery.open_folder": "Open Panoramas Folder",
   "panorama-manager.gallery.rename": "Rename",
   "panorama-manager.gallery.delete": "Delete",

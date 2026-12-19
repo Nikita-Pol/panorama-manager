@@ -15,7 +15,7 @@ import java.io.InputStream;
 //? if >=26.3 {
 /*import java.util.stream.Stream;
 *///?}
-public record PackSource(Pack pack) implements PanoramaSource {
+public record PackSource(Pack pack, boolean enabled) implements PanoramaSource {
     public static byte[] readSide(Pack pack, int side) throws IOException {
         Identifier id = Identifier.withDefaultNamespace("textures/gui/title/background/panorama_" + side + ".png");
         //? if >=26.3 {
@@ -83,6 +83,9 @@ public record PackSource(Pack pack) implements PanoramaSource {
     }
     @Override
     public Component info() {
+        if (!enabled) {
+            return Component.translatable("panorama-manager.info.disabled", pack.getDescription());
+        }
         return pack.getDescription();
     }
 }

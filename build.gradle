@@ -49,11 +49,13 @@ dependencies {
 processResources {
 	def version = project.version
 	def minecraft = project.property('mod.mc_compat')
+	def loader = project.property('deps.fabric_loader')
 	inputs.property "version", version
 	inputs.property "minecraft", minecraft
+	inputs.property "loader", loader
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version, "minecraft": minecraft
+		expand "version": version, "minecraft": minecraft, "loader": loader
 	}
 }
 
