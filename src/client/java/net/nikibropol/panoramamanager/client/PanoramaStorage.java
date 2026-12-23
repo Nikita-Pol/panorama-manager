@@ -1,6 +1,7 @@
 package net.nikibropol.panoramamanager.client;
 
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.client.Minecraft;
 //? if >=26.4 {
 /*import net.minecraft.client.renderer.texture.CubemapTextureProvider;
@@ -29,6 +30,8 @@ public final class PanoramaStorage {
     private static final Identifier ID = Identifier.withDefaultNamespace("textures/gui/title/background/panorama");
     private static PanoramaSource current = null;
     private static int requestCounter = 0;
+    private static final String VANILLA_LOCATION = "assets/minecraft/textures/gui/title/background";
+    private static List<PanoramaSource> modPanoramas = null;
 
     private PanoramaStorage() {
     }
@@ -102,6 +105,44 @@ public final class PanoramaStorage {
         }
     }
 
+    private static List<PanoramaSource> listMods() {
+        if (modPanoramas == null) {
+            List<PanoramaSource> found = new ArrayList<>();
+            for (ModContainer mod : FabricLoader.getInstance().getAllMods()) {
+                String modId = mod.getMetadata().getId();
+                if (modId.equals(PanoramaManager.MOD_ID) || mod.getMetadata().getType().equals("builtin")) {
+                    continue;
+                }
+                for (Path root : mod.getRootPaths()) {
+                    found.addAll(findInMod(mod, root));
+                }
+            }
+            modPanoramas = List.copyOf(found);
+        }
+        return modPanoramas;
+    }
+
+    private static List<PanoramaSource> findInMod(ModContainer mod, Path root) {
+        Path assets = root.resolve("assets");
+        if (!Files.isDirectory(assets)) {
+            return List.of();
+        }
+        try (Stream<Path> stream = Files.walk(assets)) {
+            return stream
+                    .filter(path -> path.endsWith("panorama_0.png"))
+                    .map(Path::getParent)
+                    .filter(PanoramaStorage::isValid)
+                    .sorted(Comparator.comparing(Path::toString))
+                    .map(folder -> ModSource.load(mod.getMetadata(), root, folder))
+                    .filter(source -> !source.location().equals(VANILLA_LOCATION))
+                    .<PanoramaSource>map(source -> source)
+                    .toList();
+        } catch (IOException | UncheckedIOException e) {
+            PanoramaManager.LOGGER.warn("Couldn't search for panoramas in {}", mod.getMetadata().getId(), e);
+            return List.of();
+        }
+    }
+
     private static List<PanoramaSource> listPacks(){
         List<PanoramaSource> result = new ArrayList<>();
         Collection<String> enabledIds = Minecraft.getInstance().getResourcePackRepository().getSelectedIds();
@@ -141,6 +182,8 @@ public final class PanoramaStorage {
                 result.add(source);
             }
         }
+
+        result.addAll(listMods());
         return result;
     }
 
