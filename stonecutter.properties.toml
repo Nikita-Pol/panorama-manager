@@ -1,20 +1,21 @@
 # Shared properties for all Minecraft versions.
 # See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
 mod.id = "panorama-manager"
-mod.version = "1.0.0"
+mod.version = "1.0.1"
 mod.group = "net.nikibropol.panoramamanager"
-
-deps.fabric_loader = "0.19.5"
 
 # Per-version properties. mod.mc_compat goes into "minecraft" in fabric.mod.json.
 ["26.2"]
 mod.mc_compat = "~26.2"
+deps.fabric_loader = "0.19.5"
 deps.fabric_api = "0.159.0+26.2"
 
 ["26.3"]
 mod.mc_compat = "~26.3"
+deps.fabric_loader = "0.19.5"
 deps.fabric_api = "0.160.7+26.3"
 
 ["26.4.1"]
 mod.mc_compat = ">=26.4"
+deps.fabric_loader = "0.20.1"
 deps.fabric_api = "0.170.0+26.4.1"
